@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://googleapis.com">
+
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header{
+            width: 100%;
+            height: 100vh;
+            background: url('restro_dish.png');
+            background-size: cover;
+            position: relative;
+            color: #ffffff;
+        }
+
+        .overlay{
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.9);
+
+        }
+
+        nav{
+            width: 100%;
+            height: 80px;
+            background-color: rgba(0, 0, 0, 0.8);
+            position:absolute;
+            z-index: 10;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            
+        }
+
+        .logo{
+            font-size: 2.5rem;
+            text-decoration: none;
+            color: orange;
+        }
+
+        .nav-links{
+            display: flex;
+           
+            
+
+        }
+
+        .nav-links li{
+            list-style-type: none;
+            margin-left: 20px;
+            
+            
+        }
+        .nav-links li a{
+            text-decoration: none;
+            color: #ffffff;
+            padding: 10px 15px;
+            margin: 0px 5px;
+            font-size: 16px;
+        }
+
+        .nav-links li a i{
+            padding: 0px 3px;
+            font-size: 16px;
+        }
+
+        .nav-links a:first-child{
+            color: orange;
+            border-top: 1px solid orange;
+            border-radius: 8px;
+        }
+
+        .container{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: absolute;
+            
+            
+        }
+
+        .left-side{
+            flex-basis: 40%;
+            height: auto;
+            
+        }
+
+        .right-side{
+            flex-basis: 35%;
+
+        }
+
+        .right-side img{
+            width: 100%;
+        }
+
+        .left-side h1{
+            font-size: 5em;
+        }
+
+        .left-side p{
+            line-height: 1.9rem;
+            margin: 15px 0px;
+        }
+
+        .left-side span{
+            color: orange;
+        }
+
+        .left-side a{
+            text-decoration: none;
+            color: #ffffff;
+            margin-top: 10px;
+            padding: 10px 20px;
+            border-radius: 50px 0px 50px 0px;
+            border: 1px solid orangered;
+            background-color: orange;
+        }
+        
+        .reviews{
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #1c1c1c;
+            margin-top: 20px;
+            border-radius: 20px;
+        }
+
+        .reviews h4{
+            margin-bottom: 20px;
+        
+        }
+
+        .reviews p{
+            font-size: 14px;
+            margin-top: 10px;
+            width: 90%;
+        }
+
+        .reviews img{
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .reviews h2{
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #ffffff;
+        }
+
+        .review-container{
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+            color:orange;
+
+        }
+
+        .review-card{
+            width: 300px;
+            background-color: #1c1c1c;
+            padding: 30px 20px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .review-card:hover{
+            transform: translateY(-10px);
+
+        }
+
+        .review-card img{
+            width: 90px;
+            height: 90px;
+            border-radius: 30%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 1px solid orange;
+        }
+
+        footer{
+            margin-top: 20px;
+            background-color: #1c1c1c;
+            padding: 80px 20px;
+            
+            
+        }
+
+        .foot-container{
+            display: flex;
+            position: relative;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .pages{
+            color: #ffffff;
+            width: 50%;
+            gap: 20px;
+        }
+
+        .pages h4{
+            color: orange;
+            font-size: 18px;
+        } 
+
+        .pages ul{
+            list-style-type: none;
+        }
+
+        .pages ul li a{
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        .pages ul li{
+            margin: 5px 0px;
+            padding: 3px 0px;
+        }
+
+        .social-media{
+            color: #ffffff;
+
+        }
+
+        .social-media h4{
+            color: orange;
+            font-size: 18px;
+        }
+
+        .social-media ul{
+            list-style-type: none;
+        }
+
+        .social-media ul li a{
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        .social-media ul li{
+            margin: 5px 0px;
+            padding: 3px 0px;
+        }
+        
+        .social-media ul li a i{
+            font-size: 20px;
+            margin: 5px 0px;
+            padding: 3px 0px;
+        }
+
+        .rights{
+            text-align: center;
+        }
+
+        .rights a{
+            text-decoration: underline;
+        }
+
+        .rights p{
+            color: #ffffff;
+            
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="overlay"></div>
+        <nav>
+            
+            <a class="logo" href="#"><i class="fa-solid fa-utensils"></i>Restom</a>
+            <ul class="nav-links">
+                <li><a href="#"><i class="fa-solid fa-house"></i>Home</a></li>
+                <li><a href="#"><i class="fa-solid fa-utensils"></i>Menu</a></li>
+                <li><a href="#"><i class="fa-solid fa-circle-info"></i>About</a></li>
+                <li><a href="#"><i class="fa-solid fa-phone"></i>Contact</a></li>
+            </ul>
+            
+        </nav>
+        </div>
+
+        <div class="container">
+        <div class="left-side">
+            <h1 id="heading">Enjoy, & <span>Feel</span> The <span>Taste</span></h1>
+            <p>Welcome to our restaurant, where every dish is made with fresh ingredients and rich flavors. We serve delicious meals in a warm and friendly atmosphere, perfect for family dinners, casual outings, and special moments.</p>
+            <a href="#">Book now</a>
+        </div>
+
+        <div class="right-side">
+            <img id="slider" src="restro_dish.png">
+        </div>
+    </div>
+
+    </header>
+    
+    <div class="reviews">
+        <h2>Customer Reviews</h2>
+        <div class="review-container">
+        <div class="review-card">
+            <h4>Aman Sirohi</h4>
+            <img src="pizza.png" alt="dish">
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consequuntur, expedita.</p>
+        </div>
+        <div class="review-card">
+            <h4>Karan Dua</h4>
+            <img src="paneer.png" alt="dish">
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consequuntur, expedita.</p>
+        </div>
+        <div class="review-card">
+            <h4>Ganesh Ram</h4>
+            <img src="dosa.png" alt="dish">
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consequuntur, expedita.</p>
+        </div>
+        </div>
+    </div>
+
+    <footer class="foot">
+        <div class="foot-container">
+        <div class="pages">
+            <h4>Pages</h4>
+          <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+          </ul>  
+        </div>
+        <div class="social-media">
+            <h4>Social Media</h4>
+            <ul>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-location-dot"></i></a></li>
+            </ul>
+        </div>
+        </div>
+        
+        <div class="rights">
+            <p>All Rights Are Reserved. <span><a href="#">Learn more</a></span></p>
+        </div>
+
+    </footer>
+
+    <script>
+
+const images = [
+    "pizza.png",
+    "paneer.png",
+    "dosa.png",
+    "restro_dish.png"
+];
+
+let index = 0;
+
+const slider = document.getElementById("slider");
+
+setInterval(() => {
+
+    // current image left side slide out
+    slider.style.transition = "1s ease";
+    slider.style.transform = "translateX(-200px)";
+    slider.style.opacity = "0";
+
+    setTimeout(() => {
+
+        // next image
+        index++;
+
+        if(index >= images.length){
+            index = 0;
+        }
+
+        // image change
+        slider.src = images[index];
+
+        // new image right side se start
+        slider.style.transition = "none";
+        slider.style.transform = "translateX(200px)";
+
+        setTimeout(() => {
+
+            // smoothly center me aaye
+            slider.style.transition = "1s ease";
+            slider.style.transform = "translateX(0)";
+            slider.style.opacity = "1";
+
+        }, 50);
+
+    }, 1000);
+
+}, 3000);
+
+</script>
+</body>
+</html>
